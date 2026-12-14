@@ -1,368 +1,204 @@
-// ==========================================
-// 1. NỘI DUNG FILE .MODULE (NTT_Shadowrocket.module)
-// ==========================================
-const MODULE_CONTENT = String.raw`#!name=👑 Locket Gold & VIP Suite (Server 1) • Ngô Tất Thành
-#!desc=✨ [Server 1] Ngô Tất Thành (TikTok: @07_chunn) — Locket Gold, Photobooth, AI Looks, YouTube, Spotify, SoundCloud & Chặn QC.
-#!version=2.2.60
-#!date=2026-12-14
-#!author=Ngô Tất Thành (@07_chunn)
-#!homepage=https://thanhitsupport-suite.thnhadv68.workers.dev
-#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/VIP.png
-#!system=ios
-#!category=👑 Ngô Tất Thành
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTT Premium • Locket Gold & VIP Suite (@07_chunn)</title>
+  <style>
+    :root {
+      --bg-main: #0f0e17; --bg-sidebar: #141322; --bg-card: #1a182c;
+      --border: #2a2744; --primary: #9333ea; --primary-light: #a855f7;
+      --gold: #facc15; --text-main: #f8fafc; --text-muted: #94a3b8; --green: #10b981;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+    .sidebar { width: 250px; background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; padding: 20px 14px; position: fixed; height: 100vh; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 24px; border-bottom: 1px solid var(--border); }
+    .brand-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #9333ea, #ec4899); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .brand-text h2 { font-size: 16px; color: #fff; }
+    .brand-text span { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+    .nav { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .nav-item { padding: 12px 14px; border-radius: 10px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; transition: 0.2s; }
+    .nav-item:hover, .nav-item.active { background: rgba(147, 51, 234, 0.18); color: #fff; border-left: 3px solid var(--primary-light); }
+    .login-btn { background: linear-gradient(90deg, #facc15, #eab308); color: #0f0e17; border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; font-size: 14px; }
+    .main { margin-left: 250px; flex: 1; padding: 24px 32px; max-width: 1400px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
+    .search-box { background: var(--bg-card); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; width: 100%; max-width: 480px; color: #fff; font-size: 14px; }
+    .user-badge { background: var(--bg-card); border: 1px solid var(--primary); padding: 8px 14px; border-radius: 99px; font-size: 13px; color: #e9d5ff; }
+    .grid-top { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .grid-bottom { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .hero { background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 50%, #3b0764 100%); border: 1px solid #581c87; display: flex; flex-direction: column; justify-content: space-between; min-height: 270px; }
+    .hero-tag { background: rgba(250, 204, 21, 0.15); color: var(--gold); padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; width: fit-content; margin-bottom: 12px; }
+    .hero h1 { font-size: 26px; margin-bottom: 10px; line-height: 1.3; }
+    .hero p { color: #cbd5e1; font-size: 14px; max-width: 480px; line-height: 1.5; margin-bottom: 20px; }
+    .btn-purple { background: linear-gradient(90deg, #9333ea, #c026d3); color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; text-align: center; }
+    .price-item { background: #131122; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .hot-tag { background: #7e22ce; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700; margin-bottom: 4px; display: inline-block; }
+    .live-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; display: inline-block; margin-right: 6px; box-shadow: 0 0 8px var(--green); }
+    .recent-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 16px 0; }
+    .recent-item { background: #131122; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 32px; height: 32px; border-radius: 8px; background: #6b21a8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); padding-top: 14px; text-align: center; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .url-box { background: #0f0e17; border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-family: monospace; font-size: 12px; word-break: break-all; color: #c084fc; margin: 12px 0; }
+    .bar { height: 6px; background: #2a2744; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+    .bar-fill { height: 100%; background: var(--green); transition: width 0.3s; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 99; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--bg-card); border: 1px solid var(--primary); padding: 24px; border-radius: 16px; width: 90%; max-width: 400px; }
+    .input { width: 100%; background: #0f0e17; border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: #fff; margin: 10px 0; }
+    @media (max-width: 900px) {
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
+      .main { margin-left: 0; padding: 16px; }
+      .grid-top, .grid-bottom { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">👑</div>
+        <div class="brand-text"><h2>NTT Suite</h2><span>PREMIUM</span></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-item active" onclick="switchTab('home', this)">🏠 Trang chủ</div>
+        <div class="nav-item" onclick="switchTab('activate', this)">⚡ Locket Gold & VIP</div>
+        <div class="nav-item" onclick="switchTab('guide', this)">📖 Hướng dẫn cài đặt</div>
+        <div class="nav-item" id="adminMenu" style="display:none;" onclick="switchTab('admin', this)">🛠️ Quản trị tạo Key</div>
+      </nav>
+    </div>
+    <button class="login-btn" id="authBtn" onclick="openLogin()">🔑 Nhập Key / Đăng nhập</button>
+  </aside>
 
-[General]
-ipv6 = false
-bypass-system = true
-dns-server = 1.1.1.1, 8.8.8.8, 1.0.0.1, 8.8.4.4
-udp-policy-not-supported-behaviour = DIRECT
-force-http-engine-hosts = %APPEND% api.locketcamera.com:443, us-central1-locket-4252a.cloudfunctions.net:443, firebaseremoteconfig.googleapis.com:443, api.revenuecat.com:443, api.rc-backup.com:443, api.duolingo.com:443, ios-api-cdn.duolingo.com:443, api.picsart.com:443, api.intsig.net:443, api-cs.intsig.net:443, pool.elsanow.io:443, vsco.co:443, quizlet.com:443
-always-real-ip = %APPEND% *.local, *.lan, time.apple.com, *.pool.ntp.org, captive.apple.com, *.msftconnecttest.com, *.msftncsi.com, *.turn.apple.com, *.stun.services.mozilla.com, stun.*, stun.*.*, *.stun.playstation.net, *.srv.nintendo.net, xbox.*.microsoft.com, *.xboxlive.com, *.battlenet.com
-skip-proxy = %APPEND% 127.0.0.1, localhost, *.local, *.lan, *.internal, *.home.arpa, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, 17.0.0.0/8, fe80::/10, fc00::/7, captive.apple.com, sequoia.apple.com, seed-sequoia.siri.apple.com, *.ls.apple.com, *.push.apple.com, *.ess.apple.com, detectportal.firefox.com, connectivitycheck.gstatic.com, clients3.google.com, www.msftconnecttest.com, www.msftncsi.com
-tun-excluded-routes = %APPEND% 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 239.255.255.250/32, 255.255.255.255/32, ::1/128, fc00::/7, fe80::/10, ff00::/8
+  <main class="main">
+    <div class="topbar">
+      <input class="search-box" type="text" placeholder="🔍 Tìm kiếm tính năng (Locket Gold, YouTube, Spotify)...">
+      <div class="user-badge" id="userStatus">👤 Khách (Chưa kích hoạt)</div>
+    </div>
 
-[MITM]
-enable = true
-hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, api.revenuecat.com, api.rc-backup.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, *.googlevideo.com, -redirector*.googlevideo.com, spclient.wg.spotify.com, *spclient.spotify.com, api.spotify.com, gads.current.spotify.com, api-mobile.soundcloud.com, ios-api-*.duolingo.com, ios-api-*.duolingo.cn, api*.duolingo.com, api*.duolingo.cn, api.picsart.com, api.picsart.cn, api.meiease.com, api.meiease.cn, pool.elsanow.io, api.elsaspeak.com, api.intsig.net, api-cs.intsig.net, *.intsig.net, vsco.co, quizlet.com
+    <div id="tab-home" class="section active">
+      <div class="grid-top">
+        <div class="card hero">
+          <div>
+            <div class="hero-tag">✨ NGÔ TẤT THÀNH • @07_CHUNN</div>
+            <h1>Mở khóa Locket Gold, Photobooth & VIP Suite</h1>
+            <p>Hệ thống cấp phát cấu hình Shadowrocket & DNS chống thu hồi 24/7. Mở khóa Locket Gold, AI Looks, YouTube Không QC, Spotify, SoundCloud, Duolingo, PicsArt.</p>
+          </div>
+          <div><button class="btn-purple" onclick="switchTab('activate', document.querySelectorAll('.nav-item')[1])">⚡ Kích hoạt & Lấy cấu hình ngay</button></div>
+        </div>
 
-[Script]
-NTT_Locket_Cfg_Req = type=http-request, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/Chunn_Locket.js?v=2.2.60, timeout=60
-NTT_Locket_Cfg_Res = type=http-response, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/Chunn_Locket.js?v=2.2.60, requires-body=1, max-size=-1, timeout=60
-NTT_Locket_RC_Hdr = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/revenuecat_multi.js?v=2.2.22, timeout=60
-NTT_Locket_RC_Main = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/revenuecat_multi.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
-NTT_Locket_RC_Bak = type=http-response, pattern=^https:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/revenuecat_multi.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
-NTT_Locket_PB_Req = type=http-request, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage(?:\?.*)?$, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/Chunn_Photobooth.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
-NTT_Locket_PB_Res = type=http-response, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage(?:\?.*)?$, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/Chunn_Photobooth.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
-NTT_SoundCloud_Go = type=http-response, pattern=^https?:\/\/api-mobile\.soundcloud\.com\/configuration\/ios, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/soundcloud.js?v=2.1.0, requires-body=1, timeout=30
-NTT_YT_Premium = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), requires-body=1, max-size=-1, binary-body-mode=1, timeout=30, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/youtube.response.js, argument='{"lyricLang":"vi","captionLang":"vi","blockUpload":false,"blockImmersive":false,"blockShorts":false,"debug":false}'
-NTT_Spot_Home = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/spot-NoHomeAd.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=10
-NTT_Spot_Search = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/spot-NoSearchAd.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=10
-NTT_Spot_Scroll = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/spot-NoScrollAd.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=10
-NTT_Spot_Gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/spot-gabo.js?v=2.1.0, timeout=10
-NTT_Spot_Proto_A = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/spot-proto-ev3.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=15
-NTT_Spot_Proto_B = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/spot-proto-ev3.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=15
-Duolingo_Super = type=http-response, pattern=^https?:\/\/(ios-api-[a-z0-9-]+|api\d*)\.duolingo\.c(n|om)\/(?:2017-06-30\/users\/|users\/|2023-05-23\/(?:batch|users\/[^\/?#]+)), script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/duolingo.js?v=2.2.55, requires-body=1, max-size=31457280, timeout=120
-ELSA_Speak = type=http-response, pattern=^https?:\/\/pool\.elsanow\.io\/(user\/api\/v\d\/purchase|entitlement\/api\/v\d\/user\/entitlements), script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/elsa.js?v=2.2.55, requires-body=1, timeout=30, max-size=0
-Quizlet_Plus = type=http-response, pattern=^https?:\/\/quizlet\.com\/webapi\/3\.4\/users\/, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/quizlet.js?v=2.2.55, requires-body=1, timeout=30, max-size=0
-CamScanner_Premium = type=http-response, pattern=^https:\/\/(api|api-cs.*)\.intsig\.net\/(purchase\/cs\/query_prop|queryProperty|getPrivilegeItem), script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/camScanner.js?v=2.2.55, requires-body=1, max-size=0, timeout=30
-VSCO_Membership = type=http-response, pattern=^https:\/\/vsco\.co\/api\/subscriptions\/2\.1\/user-subscriptions, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/VSCO.js?v=2.2.55, requires-body=1, timeout=30, max-size=131072
-PicsArt_Gold = type=http-request, pattern=^https:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/PicsArt.js?v=2.2.55, requires-body=1, timeout=60
-PicsArt_Storages = type=http-response, pattern=^https:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/PicsArt.js?v=2.2.55, requires-body=1, timeout=60, max-size=0
-PicsArt_NobyDa = type=http-response, pattern=^https?:\/\/api\.(picsart|meiease)\.c(n|om)\/users\/show\/me\.json, script-path=https://chunn-suite.hoortoo-nvt.workers.dev/js/PicsArt.js?v=2.2.55, requires-body=1, timeout=60, max-size=0
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:14px;">🟣 BẢNG GIÁ DỊCH VỤ</div>
+          <div class="price-item">
+            <div><span class="hot-tag">HOT</span><h4>Locket Gold Pro V2</h4><small style="color:#94a3b8;">Mở khóa Locket Gold + Photobooth</small></div>
+            <div style="text-align:right;"><b>79,000đ</b><div style="font-size:10px; color:#94a3b8;">HẠN 1 NĂM</div></div>
+          </div>
+          <div class="price-item">
+            <div><span class="hot-tag">VIP</span><h4>Locket Gold Premium V2</h4><small style="color:#94a3b8;">Full Locket + YT + Spotify + 10 App</small></div>
+            <div style="text-align:right;"><b>129,000đ</b><div style="font-size:10px; color:#94a3b8;">VĨNH VIỄN</div></div>
+          </div>
+          <div class="price-item">
+            <div><span class="hot-tag">FREE</span><h4>Trải nghiệm Server 1</h4><small style="color:#94a3b8;">Dùng thử cấu hình cơ bản</small></div>
+            <div style="text-align:right;"><b>0đ</b><div style="font-size:10px; color:#94a3b8;">MIỄN PHÍ</div></div>
+          </div>
+          <button class="btn-purple" style="width:100%; margin-top:6px;" onclick="openLogin()">Nhập mã Key để kích hoạt</button>
+        </div>
+      </div>
 
-[Header Rewrite]
-http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ header-del 'if-none-match'
-http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize header-del 'if-none-match'
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/bootstrap\/v1\/bootstrap header-del if-none-match
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del X-RevenueCat-ETag
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del x-revenuecat-etag
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-None-Match
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-Modified-Since
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del X-RevenueCat-ETag
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del x-revenuecat-etag
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-None-Match
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-Modified-Since
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-None-Match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-none-match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-Modified-Since
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-modified-since
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del x-goog-if-none-match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del X-Goog-If-None-Match
-^https?:\/\/vsco\.co\/api\/subscriptions\/ header-del If-None-Match
-^https?:\/\/vsco\.co\/api\/subscriptions\/ header-del If-Modified-Since
-^https?:\/\/(ios-api-[a-z0-9-]+|api\d*)\.duolingo\.c(n|om)\/ header-del If-None-Match
-^https?:\/\/(ios-api-[a-z0-9-]+|api\d*)\.duolingo\.c(n|om)\/ header-del If-Modified-Since
-^https?:\/\/api\.(picsart|meiease)\.c(n|om)\/ header-del If-None-Match
-^https?:\/\/api\.(picsart|meiease)\.c(n|om)\/ header-del If-Modified-Since
-^https?:\/\/(api|api-cs.*)\.intsig\.net\/ header-del If-None-Match
-^https?:\/\/(api|api-cs.*)\.intsig\.net\/ header-del If-Modified-Since
-^https?:\/\/quizlet\.com\/ header-del If-None-Match
-^https?:\/\/quizlet\.com\/ header-del If-Modified-Since
+      <div class="grid-bottom">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4>👥 Người dùng vừa kích hoạt</h4>
+            <span style="font-size:12px; color:var(--green);"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <div class="recent-list" id="recentList"><div style="color:var(--text-muted); font-size:13px;">Đang tải dữ liệu...</div></div>
+          <div class="stats-row">
+            <div><h3 id="totalDevices">0</h3><span style="font-size:12px; color:var(--text-muted);">Thiết bị (7 ngày)</span></div>
+            <div><h3>24/7</h3><span style="font-size:12px; color:var(--text-muted);">Hỗ trợ kỹ thuật</span></div>
+            <div><h3>100%</h3><span style="font-size:12px; color:var(--text-muted);">Chống thu hồi</span></div>
+          </div>
+        </div>
 
-[URL Rewrite]
-^https:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$ https://chunn-suite.hoortoo-nvt.workers.dev/generateCaption 307
-^https:\/\/api\.locketcamera\.com\/media\/pb-result\/([a-f0-9]{32}\.jpg(?:\?[^\s#]*)?)$ https://chunn-suite.hoortoo-nvt.workers.dev/pb-result/$1 302
-^https?:\/\/.*\.tiktokv\.com\/aweme\/v\d\/ad\/ - reject-200
-^https?:\/\/.*\.tiktokv\.com\/(.*\/)?api\/ad\/ - reject-200
-^https?:\/\/.*\.musical\.ly\/(.*\/)?api\/ad\/ - reject-200
-^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject-dict
-^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) - reject
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/canvaz-cache\/ - reject-200
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/storylines\/ - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-200
-^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/get_(midroll_info|vmap) - reject-200
-^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad - reject-200
-(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h4>📖 Hướng dẫn sử dụng</h4>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:8px; line-height:1.5;">Xem các bước cài đặt hồ sơ DNS chống thu hồi và nạp Module vào ứng dụng Shadowrocket trên iPhone/iPad.</p>
+          </div>
+          <button class="btn-purple" style="width:100%; margin-top:16px;" onclick="switchTab('guide', document.querySelectorAll('.nav-item')[2])">Xem hướng dẫn chi tiết</button>
+        </div>
+      </div>
+    </div>
 
-[Map Local]
-^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
+    <div id="tab-activate" class="section">
+      <h2 style="margin-bottom:16px;">⚡ Trạng thái Máy chủ & Cấp phát Cấu hình</h2>
+      <div class="grid-3" id="serverCards"></div>
+      <div class="grid-3" id="configCards"></div>
+    </div>
 
-[Rule]
-DOMAIN,thanhitsupport-suite.thnhadv68.workers.dev,DIRECT
-DOMAIN,chunn-suite.hoortoo-nvt.workers.dev,DIRECT
-DOMAIN,chunn-suite.onrender.com,DIRECT
-DOMAIN,chunn-suite.leo-vance-lab3.workers.dev,DIRECT
-DOMAIN,chunn-suite-2.onrender.com,DIRECT
-DOMAIN,chunn-suite.leo-vance-lab4.workers.dev,DIRECT
-DOMAIN,chunn-suite-3.onrender.com,DIRECT
-DOMAIN-SUFFIX,meitu.com,DIRECT
-DOMAIN-SUFFIX,meitudata.com,DIRECT
-RULE-SET,https://chunn-suite.hoortoo-nvt.workers.dev/rules/Banking_VN.list,DIRECT
-RULE-SET,https://chunn-suite.hoortoo-nvt.workers.dev/rules/Direct.list,DIRECT
-RULE-SET,https://chunn-suite.hoortoo-nvt.workers.dev/rules/Gaming_Direct.list,DIRECT
-DOMAIN,appleid.apple.com,DIRECT
-DOMAIN,accounts.google.com,DIRECT
-DOMAIN,accounts.youtube.com,DIRECT
-DOMAIN,oauth2.googleapis.com,DIRECT
-DOMAIN,passkeys.google.com,DIRECT
-DOMAIN,identitytoolkit.googleapis.com,DIRECT
-DOMAIN,securetoken.googleapis.com,DIRECT
-DOMAIN,accounts.spotify.com,DIRECT
-DOMAIN,login5.spotify.com,DIRECT
-DOMAIN,auth.spotify.com,DIRECT
-DOMAIN,apresolve.spotify.com,DIRECT
-DOMAIN,api.spotify.com,DIRECT
-DOMAIN,spclient.wg.spotify.com,DIRECT
-DOMAIN-SUFFIX,dealer.spotify.com,DIRECT
-DOMAIN-SUFFIX,login.spotify.com,DIRECT
-DOMAIN-SUFFIX,scdn.co,DIRECT
-DOMAIN-SUFFIX,spotifycdn.net,DIRECT
-DOMAIN-SUFFIX,spotifycdn.com,DIRECT
-DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net,DIRECT
-DOMAIN-SUFFIX,audio4-ak-spotify-com.akamaized.net,DIRECT
-DOMAIN-SUFFIX,heads-ak-spotify-com.akamaized.net,DIRECT
-DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net,DIRECT
-AND,((DOMAIN,api.locketcamera.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,firebaseremoteconfig.googleapis.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.revenuecat.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.rc-backup.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,duolingo.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,duolingo.cn), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.picsart.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.intsig.net), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api-cs.intsig.net), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,quizlet.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,www.youtube.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-KEYWORD,spotify), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,spotify.com), (PROTOCOL,QUIC)),REJECT
-DOMAIN,aet.spotify.com,REJECT
-DOMAIN,podcastads.spotify.com,REJECT
-DOMAIN-KEYWORD,spotify-ads,REJECT
-DOMAIN-SUFFIX,audio-fa.scdn.co,REJECT
-DOMAIN-SUFFIX,ads-fa.spotify.com,REJECT
-DOMAIN-SUFFIX,analytics.spotify.com,REJECT
-DOMAIN-SUFFIX,adeventtracker.spotify.com,REJECT
-DOMAIN-SUFFIX,log.spotify.com,REJECT
-DOMAIN-SUFFIX,creativeservice-production.scdn.co,REJECT
-DOMAIN-SUFFIX,gads.current.spotify.com,REJECT
-DOMAIN,audio-sp-sto.pscdn.co,REJECT
-DOMAIN,audio-sp-ash.pscdn.co,REJECT
-DOMAIN,audio-sp-dca.pscdn.co,REJECT
-DOMAIN,audio-sp-lon.pscdn.co,REJECT
-DOMAIN-SUFFIX,sentry.io,REJECT
-DOMAIN-SUFFIX,ingest.sentry.io,REJECT
-DOMAIN,mesu.apple.com,REJECT
-DOMAIN,gdmf.apple.com,REJECT
-DOMAIN,updates-http.apple.com,REJECT
-DOMAIN,appldnld.apple.com,REJECT
-DOMAIN,swcdn.apple.com,REJECT
-DOMAIN,xp.apple.com,REJECT
-DOMAIN,searchads.apple.com,REJECT
-DOMAIN,iad.apple.com,REJECT
-DOMAIN,iadsdk.apple.com,REJECT
-RULE-SET,https://chunn-suite.hoortoo-nvt.workers.dev/rules/Ads.list,REJECT-DROP
-RULE-SET,https://chunn-suite.hoortoo-nvt.workers.dev/rules/Tracking.list,REJECT
-RULE-SET,https://chunn-suite.hoortoo-nvt.workers.dev/rules/Gambling.list,REJECT
-RULE-SET,https://raw.githubusercontent.com/bigdargon/hostsVN/ebf258b82187e501a96ce4f0af197f3956eba0c0/extensions/threat/surge-rule.conf,REJECT
-IP-CIDR,0.0.0.0/32,REJECT,no-resolve
-GEOIP,VN,DIRECT`;
+    <div id="tab-guide" class="section">
+      <div class="card">
+        <h2 style="margin-bottom:12px;">📖 Quy trình cài đặt chuẩn trên iPhone</h2>
+        <p style="line-height:1.8; color:#cbd5e1; font-size:14px;">
+          <b>Bước 1:</b> Tải <b>Hồ sơ DNS chống thu hồi</b> bằng Safari → Vào <b>Cài đặt</b> → <b>Đã tải về hồ sơ</b> → Bấm <b>Cài đặt</b>.<br>
+          <b>Bước 2:</b> Quay lại web, bấm <b>Mở Shadowrocket</b> ở mục <b>1. Mô-đun</b>.<br>
+          <b>Bước 3:</b> Trong Shadowrocket, vào tab <b>Cấu hình</b> → bật <b>Giải mã HTTPS (HTTPS Decryption)</b> → Tạo & cài đặt chứng chỉ CA mới.<br>
+          <b>Bước 4:</b> Vào <b>Cài đặt iPhone → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ</b> và gạt bật chứng chỉ Shadowrocket.
+        </p>
+      </div>
+    </div>
 
-// ==========================================
-// 2. NỘI DUNG FILE .CONF (NTT.conf)
-// ==========================================
-const CONF_CONTENT = MODULE_CONTENT.replaceAll("%APPEND% ", "") + "\nFINAL,DIRECT";
+    <div id="tab-admin" class="section">
+      <div class="card" style="max-width:500px;">
+        <h3>🛠️ Tạo Mã Kích Hoạt (Key)</h3>
+        <input class="input" id="newKeyCode" placeholder="Nhập mã Key (VD: VIP-THANH-01)">
+        <input class="input" id="newKeyOwner" placeholder="Tên khách hàng (VD: Thùy Linh)">
+        <select class="input" id="newKeyPlan">
+          <option value="Locket Gold Premium V2">Locket Gold Premium V2 (129k)</option>
+          <option value="Locket Gold Pro V2">Locket Gold Pro V2 (79k)</option>
+        </select>
+        <button class="btn-purple" style="width:100%;" onclick="createKey()">Tạo Key ngay</button>
+        <p id="adminMsg" style="margin-top:10px; font-size:13px; color:var(--gold);"></p>
+      </div>
+    </div>
+  </main>
 
-// ==========================================
-// 3. NỘI DUNG FILE .MOBILECONFIG (NTT_AntiRevoke.mobileconfig)
-// ==========================================
-const MOBILECONFIG_CONTENT = `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>PayloadContent</key>
-  <array>
-    <dict>
-      <key>DNSSettings</key>
-      <dict>
-        <key>DNSProtocol</key>
-        <string>HTTPS</string>
-        <key>ServerURL</key>
-        <string>https://cloudflare-dns.com/dns-query</string>
-        <key>SupplementalMatchDomains</key>
-        <array>
-          <string>api.revenuecat.com</string>
-          <string>api.rc-backup.com</string>
-          <string>firebaseremoteconfig.googleapis.com</string>
-          <string>firebaseremoteconfigrealtime.googleapis.com</string>
-        </array>
-      </dict>
-      <key>PayloadDescription</key>
-      <string>DNS chống thu hồi Locket Gold qua DoH 24/7.</string>
-      <key>PayloadDisplayName</key>
-      <string>Locket Gold DNS (Server 1) • Ngô Tất Thành</string>
-      <key>PayloadIdentifier</key>
-      <string>com.ntt.dns.antirevoke</string>
-      <key>PayloadType</key>
-      <string>com.apple.dnsSettings.managed</string>
-      <key>PayloadUUID</key>
-      <string>7B4E2C10-9F4A-4D88-B2C1-000000000002</string>
-      <key>PayloadVersion</key>
-      <integer>1</integer>
-      <key>ProhibitDisablement</key>
-      <false/>
-    </dict>
-  </array>
-  <key>PayloadDescription</key>
-  <string>Hồ sơ DNS chống thu hồi Locket Gold — Server 1 (Ngô Tất Thành • TikTok @07_chunn).</string>
-  <key>PayloadDisplayName</key>
-  <string>Locket Gold DNS (Server 1) • @07_chunn 👑</string>
-  <key>PayloadIdentifier</key>
-  <string>com.ntt.profile.dns</string>
-  <key>PayloadOrganization</key>
-  <string>Ngô Tất Thành (@07_chunn)</string>
-  <key>PayloadRemovalDisallowed</key>
-  <false/>
-  <key>PayloadType</key>
-  <string>Configuration</string>
-  <key>PayloadUUID</key>
-  <string>7B4E2C10-9F4A-4D88-B2C1-000000000001</string>
-  <key>PayloadVersion</key>
-  <integer>1</integer>
-</dict>
-</plist>`;
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <h3>🔑 Kích hoạt tài khoản</h3>
+      <input class="input" id="userNameInput" placeholder="Tên của bạn (VD: Hoàng Nam)">
+      <input class="input" id="keyInput" placeholder="Nhập mã Key kích hoạt...">
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn-purple" style="flex:1;" onclick="verifyKey()">Xác nhận</button>
+        <button class="btn-purple" style="background:#2a2744;" onclick="closeLogin()">Đóng</button>
+      </div>
+      <p id="loginMsg" style="margin-top:10px; font-size:13px; color:#f87171;"></p>
+    </div>
+  </div>
 
-// ==========================================
-// 4. CẤU HÌNH API & XỬ LÝ KV DATABASE
-// ==========================================
-const ADMIN_PASS = "ntt2026"; // Mật khẩu Admin của bạn
+  <script>
+    const API_BASE = "https://thanhitsupport-suite.thnhadv68.workers.dev";
+    let savedAdminPass = "";
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type"
-};
-
-async function recordUsage(env, serverId = 1, userName = "Khách hàng") {
-  if (!env || !env.STATS_KV) return;
-  const now = new Date(Date.now() + 7 * 3600 * 1000);
-  const todayStr = now.toISOString().slice(0, 10);
-  const key = `s${serverId}_${todayStr}`;
-
-  const current = parseInt((await env.STATS_KV.get(key)) || "0", 10);
-  await env.STATS_KV.put(key, String(current + 1), { expirationTtl: 691200 });
-
-  const recentRaw = await env.STATS_KV.get("RECENT_USERS");
-  let recent = recentRaw ? JSON.parse(recentRaw) : [];
-  recent.unshift({ name: userName, time: now.toTimeString().slice(0, 5), server: serverId });
-  await env.STATS_KV.put("RECENT_USERS", JSON.stringify(recent.slice(0, 5)));
-}
-
-async function getServerStats(env, serverId, capacity = 600) {
-  if (!env || !env.STATS_KV) return { today: 0, yesterday: 0, total7d: 0, percent: 0 };
-  const nowMs = Date.now() + 7 * 3600 * 1000;
-  let today = 0, yesterday = 0, total7d = 0;
-
-  for (let i = 0; i < 7; i++) {
-    const dateStr = new Date(nowMs - i * 86400000).toISOString().slice(0, 10);
-    const val = parseInt((await env.STATS_KV.get(`s${serverId}_${dateStr}`)) || "0", 10);
-    if (i === 0) today = val;
-    if (i === 1) yesterday = val;
-    total7d += val;
-  }
-  return { today, yesterday, total7d, percent: Math.min(100, Math.round((total7d / capacity) * 100)) };
-}
-
-export default {
-  async fetch(request, env, ctx) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers: CORS_HEADERS });
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (el) el.classList.add('active');
     }
 
-    const url = new URL(request.url);
-    const serverParam = parseInt(url.searchParams.get("s") || "1", 10);
-    const activeServer = [1, 2, 3].includes(serverParam) ? serverParam : 1;
-
-    // 1. CẤP PHÁT 3 FILE CẤU HÌNH & ĐẾM LƯỢT TẢI
-    if (url.pathname === "/module/NTT_Shadowrocket.module") {
-      const user = url.searchParams.get("u") || "Thành viên VIP";
-      ctx.waitUntil(recordUsage(env, activeServer, user));
-      return new Response(MODULE_CONTENT, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
-    }
-    if (url.pathname === "/config/NTT.conf") {
-      const user = url.searchParams.get("u") || "Thành viên VIP";
-      ctx.waitUntil(recordUsage(env, activeServer, user));
-      return new Response(CONF_CONTENT, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
-    }
-    if (url.pathname === "/dns/NTT_AntiRevoke.mobileconfig") {
-      return new Response(MOBILECONFIG_CONTENT, {
-        headers: {
-          "Content-Type": "application/x-apple-aspen-config; charset=utf-8",
-          "Content-Disposition": 'attachment; filename="NTT_AntiRevoke.mobileconfig"'
-        }
-      });
+    function copyText(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      const old = btn.innerText;
+      btn.innerText = "Đã chép!";
+      setTimeout(() => btn.innerText = old, 1500);
     }
 
-    // 2. API LẤY SỐ LIỆU THỐNG KÊ CHO TRANG WEB GITHUB
-    if (url.pathname === "/api/stats") {
-      const [s1, s2, s3, recentRaw] = await Promise.all([
-        getServerStats(env, 1, 600),
-        getServerStats(env, 2, 600),
-        getServerStats(env, 3, 600),
-        env.STATS_KV ? env.STATS_KV.get("RECENT_USERS") : null
-      ]);
-      return Response.json(
-        { s1, s2, s3, recent: recentRaw ? JSON.parse(recentRaw) : [] },
-        { headers: CORS_HEADERS }
-      );
-    }
+    function openLogin() { document.getElementById('loginModal').classList.add('open'); }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
 
-    // 3. API KIỂM TRA KEY KÍCH HOẠT
-    if (url.pathname === "/api/verify-key" && request.method === "POST") {
-      const { key, name } = await request.json();
-      if (!key) return Response.json({ ok: false, msg: "Vui lòng nhập mã kích hoạt!" }, { headers: CORS_HEADERS });
-
-      if (key === ADMIN_PASS) {
-        return Response.json({ ok: true, role: "admin", plan: "Admin Vĩnh Viễn", name: name || "Ngô Tất Thành" }, { headers: CORS_HEADERS });
-      }
-      if (!env.STATS_KV) return Response.json({ ok: false, msg: "Chưa kết nối KV!" }, { headers: CORS_HEADERS });
-
-      const keyDataRaw = await env.STATS_KV.get(`KEY_${key.trim().toUpperCase()}`);
-      if (!keyDataRaw) return Response.json({ ok: false, msg: "Mã Key không đúng hoặc đã hết hạn!" }, { headers: CORS_HEADERS });
-
-      const keyData = JSON.parse(keyDataRaw);
-      return Response.json({ ok: true, role: "user", plan: keyData.plan, name: name || keyData.owner || "Khách VIP" }, { headers: CORS_HEADERS });
-    }
-
-    // 4. API TẠO KEY MỚI (ADMIN)
-    if (url.pathname === "/api/create-key" && request.method === "POST") {
-      const { adminPass, newKey, plan, owner } = await request.json();
-      if (adminPass !== ADMIN_PASS) return Response.json({ ok: false, msg: "Sai mật khẩu Admin!" }, { headers: CORS_HEADERS });
-      if (!newKey) return Response.json({ ok: false, msg: "Thiếu mã Key!" }, { headers: CORS_HEADERS });
-
-      const code = newKey.trim().toUpperCase();
-      await env.STATS_KV.put(`KEY_${code}`, JSON.stringify({
-        plan: plan || "Locket Gold Premium V2",
-        owner: owner || "Khách VIP",
-        createdAt: new Date().toISOString()
-      }));
-      return Response.json({ ok: true, msg: `Đã tạo thành công Key: ${code}` }, { headers: CORS_HEADERS });
-    }
-
-    return new Response("NTT Suite API Server is Running!", { headers: CORS_HEADERS });
-  }
-};
+    async function loadStats() {
+      const
